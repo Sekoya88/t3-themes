@@ -1,0 +1,45 @@
+# T3 themes
+
+Download a theme JSON, then import it in the appearance settings of T3 Code for desktop or web.
+Each file includes its artwork. The previews use sample conversations.
+
+## Léo Dungeon · Claude
+
+[Download the theme](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/leo-dungeon-claude/theme.json) · [View the JSON](themes/leo-dungeon-claude/theme.json)
+
+Click Claude to make the little coral creature jump. Click two different heroes within three
+seconds to try one of 21 combinations. Click the transformed creature to open a chest.
+Use the appearance setting in T3 Code to switch between day and night.
+
+| Dark | Light |
+| --- | --- |
+| ![Claude and the party at night](themes/leo-dungeon-claude/dark.png) | ![Claude and the party at sunrise](themes/leo-dungeon-claude/light.png) |
+
+## AI Dungeon · Citadelle V5
+
+[Download the theme](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/ai-dungeon-citadelle-v5/theme.json) · [View the JSON](themes/ai-dungeon-citadelle-v5/theme.json)
+
+The seven heroes and their companions share the composer with a slime, a ghost or a bat.
+Try Nicolas and Pierre together to open a portal.
+
+![Citadelle V5 in dark mode](themes/ai-dungeon-citadelle-v5/dark.png)
+
+Both themes respect reduced motion. Animated interactions depend on the T3 Code composer layout.
+
+## Share a theme
+
+1. Start from the latest `main`. Use a branch such as `alex/THEME-12-add-aurora` for issue #12.
+   Use `TECH-000` for a contribution without a ticket. Fork the repo if you need write access.
+2. Add `themes/<id>/theme.json` and a preview for each supported appearance, named
+   `dark.png` or `light.png`. Keep the ID stable when updating a theme.
+3. Add a download link and previews above. Only share artwork you have permission to publish.
+   Use sample text and remove account details, paths, workspace IDs and private links.
+4. Run `node scripts/check.mjs` with Node.js 22 or newer and import the file in T3 Code.
+   Check the composer in an empty chat, an active worktree and a narrow pane.
+5. Use scoped Conventional Commits. Open a focused pull request against `main` with a title
+   like `feat(themes): add Aurora - THEME-12`. Link the public issue in the description.
+   Include before and after images for visual changes. Keep the diff under 400 lines
+   excluding generated files and tests.
+
+One approving review, resolved conversations and passing checks are required. Squash merge
+the PR when ready. The repository deletes merged branches automatically.

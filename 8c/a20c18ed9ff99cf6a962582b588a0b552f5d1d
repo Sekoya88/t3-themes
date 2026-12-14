@@ -1,0 +1,31 @@
+.gitignore
+  s_b8b2eebc196c79::t_9cd0d346c9014c 1-4
+scripts/check.mjs
+  s_b8b2eebc196c79::t_9cd0d346c9014c 1-60
+.github/pull_request_template.md
+  s_b8b2eebc196c79::t_9cd0d346c9014c 1-41
+themes/leo-dungeon-claude/theme.json
+  s_b8b2eebc196c79::t_9c5f50cccce24b 1-137
+README.md
+  s_b8b2eebc196c79::t_9cd0d346c9014c 1-45
+themes/ai-dungeon-citadelle-v5/theme.json
+  s_b8b2eebc196c79::t_9c5f50cccce24b 1-72
+.github/workflows/pr-checks.yml
+  s_b8b2eebc196c79::t_9cd0d346c9014c 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8ca20c18ed9ff99cf6a962582b588a0b552f5d1d",
+  "prompts": {},
+  "sessions": {
+    "s_b8b2eebc196c79": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26ee7-4a9b-7062-be37-9a7b80fa33f2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Edmond <37615040+Sekoya88@users.noreply.github.com>"
+    }
+  }
+}

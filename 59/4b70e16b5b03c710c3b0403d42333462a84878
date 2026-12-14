@@ -1,0 +1,20 @@
+README.md
+  s_b8b2eebc196c79::t_9177345dc8ba7b 10-11,68
+  s_b8b2eebc196c79::t_ac2f3455c49cda 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "594b70e16b5b03c710c3b0403d42333462a84878",
+  "prompts": {},
+  "sessions": {
+    "s_b8b2eebc196c79": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26ee7-4a9b-7062-be37-9a7b80fa33f2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Edmond <37615040+Sekoya88@users.noreply.github.com>"
+    }
+  }
+}

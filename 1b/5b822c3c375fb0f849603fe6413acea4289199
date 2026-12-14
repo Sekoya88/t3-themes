@@ -1,0 +1,21 @@
+README.md
+  s_b8b2eebc196c79::t_cf668efd33d0dd 6-21
+themes/citadelle-la-speciale/theme.json
+  s_b8b2eebc196c79::t_d13bb5b3107bb0 1-137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1b5b822c3c375fb0f849603fe6413acea4289199",
+  "prompts": {},
+  "sessions": {
+    "s_b8b2eebc196c79": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26ee7-4a9b-7062-be37-9a7b80fa33f2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Edmond <37615040+Sekoya88@users.noreply.github.com>"
+    }
+  }
+}

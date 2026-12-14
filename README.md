@@ -3,6 +3,22 @@
 Download a theme JSON, then import it in the appearance settings of T3 Code for desktop or web.
 Each file includes its artwork. The previews use sample conversations.
 
+## Citadelle · La Spéciale
+
+[Download the theme](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/citadelle-la-speciale/theme.json) · [View the JSON](themes/citadelle-la-speciale/theme.json)
+
+Matteo joins the seven heroes from Astra. Click a hero five times in quick succession
+to launch their special. Watch for the monster's reply, then let the charge clear
+before trying again. The party also takes turns attacking while the agent works.
+
+Click two different heroes within two seconds for one of 28 duos. Try Matteo,
+Matthieu and Léo together to discover a secret trio. Click the transformed monster
+for a chest, or click the center outside a combo to cycle through the monsters.
+
+| Dark | Light |
+| --- | --- |
+| ![La Spéciale at night](themes/citadelle-la-speciale/dark.png) | ![La Spéciale at sunrise](themes/citadelle-la-speciale/light.png) |
+
 ## AI Dungeon · Claude
 
 [Download the theme](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/leo-dungeon-claude/theme.json) · [View the JSON](themes/leo-dungeon-claude/theme.json)

@@ -24,7 +24,23 @@ Try Nicolas and Pierre together to open a portal.
 
 ![Citadelle V5 in dark mode](themes/ai-dungeon-citadelle-v5/dark.png)
 
-Both themes respect reduced motion. Animated interactions depend on the T3 Code composer layout.
+## Citadelle · Astra
+
+[Download the theme](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/citadelle-astra/theme.json) · [View the JSON](themes/citadelle-astra/theme.json)
+
+Based on Citadelle V5 and Léo Dungeon · Claude, with the same sunrise and moonlit scenes.
+While the agent works, the heroes take turns attacking. Seven hits empty the health bar.
+Click one hero five times quickly to finish the fight early. After the FATALITY banner,
+a different creature appears with full health.
+
+Click Claude to make it jump. Try two different heroes in quick succession, then click
+the transformed creature to open a chest.
+
+| Dark | Light |
+| --- | --- |
+| ![Citadelle battle at night](themes/citadelle-astra/dark.png) | ![Citadelle battle at sunrise](themes/citadelle-astra/light.png) |
+
+All themes respect reduced motion. Animated interactions depend on the T3 Code composer layout.
 
 ## Share a theme
 

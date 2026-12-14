@@ -3,7 +3,7 @@
 Download a theme JSON, then import it in the appearance settings of T3 Code for desktop or web.
 Each file includes its artwork. The previews use sample conversations.
 
-## Léo Dungeon · Claude
+## AI Dungeon · Claude
 
 [Download the theme](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/leo-dungeon-claude/theme.json) · [View the JSON](themes/leo-dungeon-claude/theme.json)
 

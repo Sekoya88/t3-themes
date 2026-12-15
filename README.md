@@ -3,10 +3,27 @@
 Download a theme JSON, then import it in the appearance settings of T3 Code for desktop or web.
 Each file includes its artwork. The previews use sample conversations.
 
+## Citadelle · La Spéciale
+
+[Download the theme](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/citadelle-la-speciale/theme.json) · [View the JSON](themes/citadelle-la-speciale/theme.json)
+
+Matteo joins the seven heroes from [Astra](#citadelle--astra). Click a hero five times
+in quick succession to launch their special. Watch for the monster's reply, then let the charge clear
+before trying again. The party also takes turns attacking while the agent works.
+
+Click two different heroes within two seconds for one of 28 duos. Try Matteo,
+Matthieu and Léo together to discover a secret trio. Click the transformed monster
+for a chest, or click the center outside a combo to cycle through the monsters.
+
+| Dark | Light |
+| --- | --- |
+| ![La Spéciale at night](themes/citadelle-la-speciale/dark.png) | ![La Spéciale at sunrise](themes/citadelle-la-speciale/light.png) |
+
 ## AI Dungeon · Claude
 
 [Download the theme](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/leo-dungeon-claude/theme.json) · [View the JSON](themes/leo-dungeon-claude/theme.json)
 
+After import, select **Léo Dungeon · Claude** in T3 Code.
 Click Claude to make the little coral creature jump. Click two different heroes within three
 seconds to try one of 21 combinations. Click the transformed creature to open a chest.
 Use the appearance setting in T3 Code to switch between day and night.
@@ -48,6 +65,7 @@ All themes respect reduced motion. Animated interactions depend on the T3 Code c
    Use `TECH-000` for a contribution without a ticket. Fork the repo if you need write access.
 2. Add `themes/<id>/theme.json` and a preview for each supported appearance, named
    `dark.png` or `light.png`. Keep the ID stable when updating a theme.
+   The CSS limit is 100,000 characters, including embedded artwork.
 3. Add a download link and previews above. Only share artwork you have permission to publish.
    Use sample text and remove account details, paths, workspace IDs and private links.
 4. Run `node scripts/check.mjs` with Node.js 22 or newer and import the file in T3 Code.

@@ -1,15 +1,17 @@
 # T3 themes
 
-Download a theme JSON, then import it in the appearance settings of T3 Code for desktop or web.
-Each file includes its artwork. The previews use sample conversations.
+Import the JSON in T3 Code’s appearance settings on desktop or web. All artwork is embedded.
+Animated interactions depend on the composer layout and respect reduced motion.
 
 ## Citadelle · La Spéciale
 
 [Download the theme](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/citadelle-la-speciale/theme.json) · [View the JSON](themes/citadelle-la-speciale/theme.json)
 
-Matteo joins the seven heroes from [Astra](#citadelle--astra). Click a hero five times
-in quick succession to launch their special. Watch for the monster's reply, then let the charge clear
-before trying again. The party also takes turns attacking while the agent works.
+Click any of the eight heroes five times quickly to launch their special. Wait for the
+monster’s reply, then click **the same hero once more** between 1.2 and 2.65 seconds
+after the fifth click. **FATALITY** ends the fight and a different monster appears.
+If you miss the window, let the charge clear before trying again.
+The party also takes turns attacking while the agent works.
 
 Click two different heroes within two seconds for one of 28 duos. Try Matteo,
 Matthieu and Léo together to discover a secret trio. Click the transformed monster
@@ -45,46 +47,6 @@ and its copy of the script, leaving the last sky in place. Errors are logged in
 | ![La Spéciale at night](themes/citadelle-la-speciale/dark.png) | ![La Spéciale with Iris](themes/citadelle-la-speciale/light.png) |
 
 [Previous text size](themes/citadelle-la-speciale/reading-before.png) · [Read a sample conversation in Iris](themes/citadelle-la-speciale/reading.png)
-
-## AI Dungeon · Claude
-
-[Download the theme](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/leo-dungeon-claude/theme.json) · [View the JSON](themes/leo-dungeon-claude/theme.json)
-
-After import, select **Léo Dungeon · Claude** in T3 Code.
-Click Claude to make the little coral creature jump. Click two different heroes within three
-seconds to try one of 21 combinations. Click the transformed creature to open a chest.
-Use the appearance setting in T3 Code to switch between day and night.
-
-| Dark | Light |
-| --- | --- |
-| ![Claude and the party at night](themes/leo-dungeon-claude/dark.png) | ![Claude and the party at sunrise](themes/leo-dungeon-claude/light.png) |
-
-## AI Dungeon · Citadelle V5
-
-[Download the theme](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/ai-dungeon-citadelle-v5/theme.json) · [View the JSON](themes/ai-dungeon-citadelle-v5/theme.json)
-
-The seven heroes and their companions share the composer with a slime, a ghost or a bat.
-Try Nicolas and Pierre together to open a portal.
-
-![Citadelle V5 in dark mode](themes/ai-dungeon-citadelle-v5/dark.png)
-
-## Citadelle · Astra
-
-[Download the theme](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/citadelle-astra/theme.json) · [View the JSON](themes/citadelle-astra/theme.json)
-
-Based on Citadelle V5 and Léo Dungeon · Claude, with the same sunrise and moonlit scenes.
-While the agent works, the heroes take turns attacking. Seven hits empty the health bar.
-Click one hero five times quickly to finish the fight early. After the FATALITY banner,
-a different creature appears with full health.
-
-Click Claude to make it jump. Try two different heroes in quick succession, then click
-the transformed creature to open a chest.
-
-| Dark | Light |
-| --- | --- |
-| ![Citadelle battle at night](themes/citadelle-astra/dark.png) | ![Citadelle battle at sunrise](themes/citadelle-astra/light.png) |
-
-All themes respect reduced motion. Animated interactions depend on the T3 Code composer layout.
 
 ## Share a theme
 

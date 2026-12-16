@@ -1,0 +1,23 @@
+README.md
+  s_b8b2eebc196c79::t_38f69e0a1bf7d6 35-36
+scripts/iris-weather.mjs
+  s_b8b2eebc196c79::t_974453ec4b8a04 3,11,107-108,114,168,190-191
+scripts/iris-weather.test.mjs
+  s_b8b2eebc196c79::t_d2d3fe4cb8fbdb 99-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7866e8222761b9eb2e93c41d891104a285abee85",
+  "prompts": {},
+  "sessions": {
+    "s_b8b2eebc196c79": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26ee7-4a9b-7062-be37-9a7b80fa33f2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Edmond <37615040+Sekoya88@users.noreply.github.com>"
+    }
+  }
+}

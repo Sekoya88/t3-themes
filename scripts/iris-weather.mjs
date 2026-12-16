@@ -1,8 +1,9 @@
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 const source = fileURLToPath(import.meta.url);
@@ -44,16 +45,20 @@ export async function paris(now = Date.now() / 1000, request = fetch) {
     return { hour, condition: sky(current.weather_code) };
   } catch (error) {
     console.warn("Keeping the last sky and using the Paris clock.", error.message);
-    const clock = new Intl.DateTimeFormat("en-GB", { timeZone: city, hour: "2-digit", hourCycle: "h23" });
-    const hour = Number(clock.format(now * 1000));
-    return { hour: phase(hour * 3600, 7 * 3600, 19 * 3600) };
+    // Approximate mid-month Paris sunrise and sunset in UTC minutes, independent of DST.
+    const date = new Date(now * 1000);
+    const month = date.getUTCMonth();
+    const rise = [460, 425, 365, 300, 250, 225, 245, 285, 330, 375, 420, 455][month];
+    const set = [985, 1045, 1095, 1145, 1190, 1200, 1190, 1145, 1085, 1020, 975, 955][month];
+    return { hour: phase(now % 86400, rise * 60, set * 60) };
   }
 }
 
 function readTheme(path) {
   const raw = readFileSync(path, "utf8");
   const { css } = JSON.parse(raw);
-  if (!markers.test(css) || !markers.test(raw)) {
+  const pairs = new RegExp(markers, "g");
+  if (typeof css !== "string" || css.match(pairs)?.length !== 1 || raw.match(pairs)?.length !== 1) {
     throw new Error("Publish Citadelle · La Spéciale with Iris before enabling weather.");
   }
   return raw;
@@ -69,6 +74,7 @@ export function applyWeather(path, { hour, condition }) {
   const temporary = `${path}.${randomUUID()}.tmp`;
   try {
     writeFileSync(temporary, updated, { mode: 0o600, flag: "wx" });
+    chmodSync(temporary, statSync(path).mode & 0o777);
     if (readFileSync(path, "utf8") !== original) throw new Error("Theme changed during update");
     renameSync(temporary, path);
   } finally {
@@ -77,7 +83,7 @@ export function applyWeather(path, { hour, condition }) {
   return true;
 }
 
-function schedule(action) {
+async function schedule(action) {
   if (process.platform !== "darwin") throw new Error("Automatic updates require macOS");
   const label = "com.sekoya88.t3-iris-weather";
   const domain = `gui/${process.getuid()}`;
@@ -108,6 +114,7 @@ function schedule(action) {
   const job = {
     Label: label,
     ProgramArguments: [process.execPath, script],
+    StandardErrorPath: join(directory, "weather-errors.log"),
     RunAtLoad: true,
     StartInterval: 1800,
   };
@@ -115,7 +122,15 @@ function schedule(action) {
     input: JSON.stringify(job),
   });
   writeFileSync(plist, xml, { mode: 0o600 });
-  launch("bootstrap", domain, plist);
+  // bootout may still be releasing the label when an existing installation is updated.
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      return launch("bootstrap", domain, plist);
+    } catch (error) {
+      if (!isLoaded || error.status !== 5 || attempt === 4) throw error;
+      await delay(400);
+    }
+  }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === source) {
@@ -126,7 +141,7 @@ if (process.argv[1] && resolve(process.argv[1]) === source) {
     const changed = applyWeather(theme, weather);
     console.log("Paris", weather, changed ? "updated" : "unchanged");
   } else if (action === "install" || action === "uninstall") {
-    schedule(action);
+    await schedule(action);
   } else {
     throw new Error("Use update, install or uninstall");
   }

@@ -15,19 +15,22 @@ Click two different heroes within two seconds for one of 28 duos. Try Matteo,
 Matthieu and Léo together to discover a secret trio. Click the transformed monster
 for a chest, or click the center outside a combo to cycle through the monsters.
 
-Choose **Light** for Iris or **Dark** for the lanterns. At rest the heroes trade pets
-and race in pairs. During a run the boss evolves after 48 seconds and again after two
-minutes. Seven secret trios and the full party have a coordinated attack.
+Choose **Light** for Iris or **Dark** for the lanterns. Both scenes follow the weather when
+enabled. At rest the heroes trade pets and race in pairs. During a run the boss evolves after
+48 seconds and again after two minutes.
+Seven secret trios and the full party have a coordinated attack.
 
 **Optional Paris weather on macOS** · The JSON works offline. For automatic updates,
 publish the theme in T3 Code as `citadelle-la-speciale` in `~/.t3/userdata/themes`.
 From this checkout with Node.js 22 or newer, run `node scripts/iris-weather.mjs install`.
 A per-user LaunchAgent runs a local copy at login and every 30 minutes. It requests
 [weather data from Open-Meteo](https://open-meteo.com/) for central Paris only, including
-sunrise and sunset. It updates two CSS values without changing your appearance settings.
+sunrise and sunset. Open-Meteo sees your IP address. No GPS location or chat content is sent.
+The job updates two CSS values without changing your appearance settings.
 Offline, the last sky stays and the Paris clock approximates twilight. Reinstall after
 changing your Node path. Run `node scripts/iris-weather.mjs uninstall` to remove the job
-and its copy of the script, leaving the last sky in place.
+and its copy of the script, leaving the last sky in place. Errors are logged in
+`~/.local/share/t3-iris/weather-errors.log`.
 
 | Dark | Iris · Light |
 | --- | --- |

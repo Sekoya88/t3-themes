@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -37,7 +37,7 @@ test("requests only Paris and weather parameters and uses the returned solar tim
 });
 
 test("offline and stale responses use the Paris clock without replacing the sky", async () => {
-  const now = Date.parse("2026-07-14T05:10:00Z") / 1000;
+  const now = Date.parse("2026-07-14T04:10:00Z") / 1000;
   const offline = async () => { throw new Error("offline"); };
   const stale = async () => Response.json({ current: { time: now - 7200 } });
   assert.deepEqual(await paris(now, offline), { hour: "dawn" });
@@ -51,12 +51,16 @@ test("changes just the two tokens in a copy of the published theme", (t) => {
   const source = new URL("../themes/citadelle-la-speciale/theme.json", import.meta.url);
   const original = readFileSync(source, "utf8");
   writeFileSync(file, original);
+  const mode = statSync(file).mode;
   const night = { hour: "night", condition: "rain" };
   assert.equal(applyWeather(file, night), true);
   assert.equal(applyWeather(file, night), false);
   assert.equal(applyWeather(file, { hour: "dawn" }), true);
   assert.equal(readFileSync(file, "utf8"), original.replace(
     "--iris-hour:day;--iris-sky:clear", "--iris-hour:dawn;--iris-sky:rain"));
+  assert.equal(statSync(file).mode, mode);
+  writeFileSync(file, original.replace("--iris-hour:day", "--iris-hour:day;--iris-sky:clear;--iris-hour:day"));
+  assert.throws(() => applyWeather(file, night), /Publish/);
   writeFileSync(file, '{"css":"body{}"}');
   assert.throws(() => applyWeather(file, night), /Publish/);
   assert.equal(readFileSync(file, "utf8"), '{"css":"body{}"}');

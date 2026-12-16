@@ -7,7 +7,11 @@ import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 const source = fileURLToPath(import.meta.url);
-const theme = join(homedir(), ".t3/userdata/themes/citadelle-la-speciale.json");
+const directory = join(homedir(), ".local/share/t3-iris");
+const cache = join(directory, "sun.json");
+const data = join(homedir(), ".t3/userdata");
+const theme = join(data, "themes/citadelle-la-speciale.json");
+const settings = join(data, "settings.json");
 const markers = /--iris-hour:(dawn|day|dusk|night);--iris-sky:(clear|cloud|fog|rain|storm|snow)/;
 const city = "Europe/Paris";
 const forecast = "https://api.open-meteo.com/v1/forecast?" + new URLSearchParams({
@@ -35,22 +39,49 @@ export function phase(now, sunrise, sunset) {
   return now > sunrise && now < sunset ? "day" : "night";
 }
 
-export async function paris(now = Date.now() / 1000, request = fetch) {
+function sunlight(now, sunrise, sunset) {
+  const hour = phase(now, sunrise, sunset);
+  const appearance = now >= sunrise && now < sunset ? "light" : "dark";
+  return { hour, appearance, sunrise, sunset };
+}
+
+function offline(now, previous) {
+  if (previous && now >= previous.sunrise - 12 * 3600 && now < previous.sunset + 4 * 3600) {
+    return sunlight(now, previous.sunrise, previous.sunset);
+  }
+  // Approximate mid-month Paris sunrise and sunset in UTC minutes, independent of DST.
+  const month = new Date(now * 1000).getUTCMonth();
+  const midnight = now - now % 86400;
+  const rise = [460, 425, 365, 300, 250, 225, 245, 285, 330, 375, 420, 455][month];
+  const set = [985, 1045, 1095, 1145, 1190, 1200, 1190, 1145, 1085, 1020, 975, 955][month];
+  return sunlight(now, midnight + rise * 60, midnight + set * 60);
+}
+
+export async function paris(now = Date.now() / 1000, request = fetch, previous) {
+  // The local clock ticks once a minute. Only the half-hour refresh contacts Open-Meteo.
+  if (previous && now >= previous.checked && now - previous.checked < 1800) {
+    return { ...sunlight(now, previous.sunrise, previous.sunset), checked: previous.checked };
+  }
   try {
     const response = await request(forecast, { signal: AbortSignal.timeout(8000), redirect: "error" });
     if (!response.ok) throw new Error(`Open-Meteo HTTP ${response.status}`);
     const { current, daily } = await response.json();
     if (!(Math.abs(current.time - now) < 3600)) throw new Error("Stale forecast");
-    const hour = phase(now, daily.sunrise[0], daily.sunset[0]);
-    return { hour, condition: sky(current.weather_code) };
+    const sun = sunlight(now, daily.sunrise[0], daily.sunset[0]);
+    return { ...sun, condition: sky(current.weather_code), checked: now };
   } catch (error) {
     console.warn("Keeping the last sky and using the Paris clock.", error.message);
-    // Approximate mid-month Paris sunrise and sunset in UTC minutes, independent of DST.
-    const date = new Date(now * 1000);
-    const month = date.getUTCMonth();
-    const rise = [460, 425, 365, 300, 250, 225, 245, 285, 330, 375, 420, 455][month];
-    const set = [985, 1045, 1095, 1145, 1190, 1200, 1190, 1145, 1085, 1020, 975, 955][month];
-    return { hour: phase(now % 86400, rise * 60, set * 60) };
+    return { ...offline(now, previous), checked: now };
+  }
+}
+
+function readSun() {
+  try {
+    const sun = JSON.parse(readFileSync(cache, "utf8"));
+    if (Number.isFinite(sun?.checked) && Number.isFinite(sun.sunrise)
+      && Number.isFinite(sun.sunset) && sun.sunset > sun.sunrise) return sun;
+  } catch (error) {
+    if (error.code !== "ENOENT" && !(error instanceof SyntaxError)) throw error;
   }
 }
 
@@ -68,6 +99,24 @@ export function applyWeather(path, { hour, condition }) {
   const original = readTheme(path);
   const updated = original.replace(markers, (_, previousHour, previousSky) =>
     `--iris-hour:${hour};--iris-sky:${condition ?? previousSky}`);
+  return replaceFile(path, original, updated);
+}
+
+export function applyAppearance(path, appearance) {
+  const original = readFileSync(path, "utf8");
+  const config = JSON.parse(original);
+  if (config.defaultTheme !== "citadelle-la-speciale") return false;
+  if (config.defaultAppearance === appearance) return false;
+  if (!["light", "dark"].includes(appearance)) throw new Error("Invalid appearance");
+
+  // T3 clients apply each appearance timestamp once. Keep the selected theme untouched.
+  const updated = JSON.stringify({
+    ...config, defaultAppearance: appearance, defaultAppearanceSetAt: new Date().toISOString(),
+  }, null, 2) + (original.endsWith("\n") ? "\n" : "");
+  return replaceFile(path, original, updated);
+}
+
+function replaceFile(path, original, updated) {
   if (original === updated) return false;
 
   // T3 watches this directory. Never expose a partial JSON file or overwrite an intervening edit.
@@ -75,7 +124,7 @@ export function applyWeather(path, { hour, condition }) {
   try {
     writeFileSync(temporary, updated, { mode: 0o600, flag: "wx" });
     chmodSync(temporary, statSync(path).mode & 0o777);
-    if (readFileSync(path, "utf8") !== original) throw new Error("Theme changed during update");
+    if (readFileSync(path, "utf8") !== original) throw new Error("File changed during update");
     renameSync(temporary, path);
   } finally {
     rmSync(temporary, { force: true });
@@ -83,13 +132,12 @@ export function applyWeather(path, { hour, condition }) {
   return true;
 }
 
-async function schedule(action) {
+async function schedule(action, solar) {
   if (process.platform !== "darwin") throw new Error("Automatic updates require macOS");
   const label = "com.sekoya88.t3-iris-weather";
   const domain = `gui/${process.getuid()}`;
   const agents = join(homedir(), "Library/LaunchAgents");
   const plist = join(agents, label + ".plist");
-  const directory = join(homedir(), ".local/share/t3-iris");
   const script = join(directory, "iris-weather.mjs");
   const launch = (...args) => execFileSync("/bin/launchctl", args, { stdio: "pipe" });
   if (action === "install") readTheme(theme);
@@ -104,6 +152,7 @@ async function schedule(action) {
   if (action === "uninstall") {
     rmSync(plist, { force: true });
     rmSync(script, { force: true });
+    rmSync(cache, { force: true });
     return;
   }
 
@@ -113,10 +162,10 @@ async function schedule(action) {
   writeFileSync(script, readFileSync(source), { mode: 0o600 });
   const job = {
     Label: label,
-    ProgramArguments: [process.execPath, script],
+    ProgramArguments: [process.execPath, script, solar ? "solar" : "update"],
     StandardErrorPath: join(directory, "weather-errors.log"),
     RunAtLoad: true,
-    StartInterval: 1800,
+    StartInterval: solar ? 60 : 1800,
   };
   const xml = execFileSync("/usr/bin/plutil", ["-convert", "xml1", "-o", "-", "--", "-"], {
     input: JSON.stringify(job),
@@ -135,14 +184,22 @@ async function schedule(action) {
 
 if (process.argv[1] && resolve(process.argv[1]) === source) {
   const action = process.argv[2] ?? "update";
-  if (action === "update") {
+  if (action === "update" || action === "solar") {
     readTheme(theme);
-    const weather = await paris();
+    const solar = action === "solar";
+    const previous = solar ? readSun() : undefined;
+    const weather = await paris(Date.now() / 1000, fetch, previous);
+    if (solar && previous?.checked !== weather.checked) {
+      const { checked, sunrise, sunset } = weather;
+      mkdirSync(directory, { recursive: true, mode: 0o700 });
+      writeFileSync(cache, JSON.stringify({ checked, sunrise, sunset }), { mode: 0o600 });
+    }
     const changed = applyWeather(theme, weather);
+    if (solar) applyAppearance(settings, weather.appearance);
     console.log("Paris", weather, changed ? "updated" : "unchanged");
   } else if (action === "install" || action === "uninstall") {
-    await schedule(action);
+    await schedule(action, process.argv[3] === "--solar");
   } else {
-    throw new Error("Use update, install or uninstall");
+    throw new Error("Use update, solar, install [--solar] or uninstall");
   }
 }

@@ -1,0 +1,19 @@
+themes/citadelle-la-speciale/theme.json
+  s_88d40d369181be::t_647ae1b7a6e438 70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3bea84d8d69f91efe774d5f8ac3f0bdc91cc41f2",
+  "prompts": {},
+  "sessions": {
+    "s_88d40d369181be": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "78976216-ca5b-40ce-8865-a82503cc1051",
+        "model": "unknown"
+      },
+      "human_author": "Nicolas Edmond <37615040+Sekoya88@users.noreply.github.com>"
+    }
+  }
+}

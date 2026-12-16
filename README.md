@@ -32,7 +32,8 @@ The default job only updates the sky and time of day.
 instead to switch to Iris at sunrise and dark mode at sunset. While the environment theme
 is La Spéciale, a local check every minute updates T3's default appearance and timestamp
 in `~/.t3/userdata/settings.json` when needed. This also applies to the connected web app.
-Weather requests still run every 30 minutes. Reinstall without `--solar` for manual control.
+Weather requests still run every 30 minutes. A local appearance change in the T3 interface
+lasts until the next solar switch. Reinstall without `--solar` for permanent manual control.
 
 Offline, the last sky stays and the Paris clock approximates twilight. Reinstall after
 changing your Node path. Run `node scripts/iris-weather.mjs uninstall` to remove the job

@@ -96,6 +96,8 @@ test("solar mode only changes Citadelle's appearance and its generation", (t) =>
   const folder = mkdtempSync(join(tmpdir(), "iris-settings-"));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
   const file = join(folder, "settings.json");
+  assert.equal(applyAppearance(file, "light"), false);
+  assert.throws(() => applyAppearance(file, "unknown"), /Invalid appearance/);
   const original = {
     defaultTheme: "citadelle-la-speciale", defaultAppearance: "light",
     defaultThemeSetAt: "2026-01-02T03:04:05.000Z", unrelated: { keep: true },

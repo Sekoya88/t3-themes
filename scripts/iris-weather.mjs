@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { chmodSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, truncateSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const source = fileURLToPath(import.meta.url);
 const directory = join(homedir(), ".local/share/t3-iris");
+const errorLog = join(directory, "weather-errors.log");
 const cache = join(directory, "sun.json");
 const data = join(homedir(), ".t3/userdata");
 const theme = join(data, "themes/citadelle-la-speciale.json");
@@ -103,13 +104,14 @@ export function applyWeather(path, { hour, condition }) {
 }
 
 export function applyAppearance(path, appearance) {
+  if (!["light", "dark"].includes(appearance)) throw new Error("Invalid appearance");
+  if (!statSync(path, { throwIfNoEntry: false })) return false;
   const original = readFileSync(path, "utf8");
   const config = JSON.parse(original);
   if (config.defaultTheme !== "citadelle-la-speciale") return false;
   if (config.defaultAppearance === appearance) return false;
-  if (!["light", "dark"].includes(appearance)) throw new Error("Invalid appearance");
 
-  // T3 clients apply each appearance timestamp once. Keep the selected theme untouched.
+  // T3 Nightly 0.1.16 applies each appearance timestamp once. Its CLI sets only theme IDs.
   const updated = JSON.stringify({
     ...config, defaultAppearance: appearance, defaultAppearanceSetAt: new Date().toISOString(),
   }, null, 2) + (original.endsWith("\n") ? "\n" : "");
@@ -163,7 +165,7 @@ async function schedule(action, solar) {
   const job = {
     Label: label,
     ProgramArguments: [process.execPath, script, solar ? "solar" : "update"],
-    StandardErrorPath: join(directory, "weather-errors.log"),
+    StandardErrorPath: errorLog,
     RunAtLoad: true,
     StartInterval: solar ? 60 : 1800,
   };
@@ -185,6 +187,8 @@ async function schedule(action, solar) {
 if (process.argv[1] && resolve(process.argv[1]) === source) {
   const action = process.argv[2] ?? "update";
   if (action === "update" || action === "solar") {
+    // A missing theme can otherwise produce a stack trace every minute for months.
+    if (statSync(errorLog, { throwIfNoEntry: false })?.size > 1024 * 1024) truncateSync(errorLog);
     readTheme(theme);
     const solar = action === "solar";
     const previous = solar ? readSun() : undefined;

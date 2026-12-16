@@ -1,0 +1,26 @@
+scripts/iris-weather.test.mjs
+  s_b8b2eebc196c79::t_36e6194996ee80 2,40,54,61-63
+README.md
+  s_b8b2eebc196c79::t_36e6194996ee80 18-21,28-29,32
+  s_b8b2eebc196c79::t_00d19883e5383b 33
+scripts/iris-weather.mjs
+  s_b8b2eebc196c79::t_36e6194996ee80 3,6,48-53,60-61,77,86,117,125-133,144
+themes/citadelle-la-speciale/theme.json
+  s_b8b2eebc196c79::t_18985294e15aca 70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "acdb9e0fbae90680c5e3eb841367129a419d5a7d",
+  "prompts": {},
+  "sessions": {
+    "s_b8b2eebc196c79": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26ee7-4a9b-7062-be37-9a7b80fa33f2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nicolas Edmond <37615040+Sekoya88@users.noreply.github.com>"
+    }
+  }
+}

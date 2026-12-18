@@ -11,7 +11,7 @@ Click any of the eight heroes to start a conversation. Try **Marwan then Pierre*
 crest, then reverse the order for the secret guild. **Matteo then Claude** calls everyone
 to lunch. Léo changes the sky in both appearances.
 
-The 13 scenes use 15 px speech bubbles. Idle conversations pause while the composer has
+The 13 scenes use compact speech bubbles with 12 px text. Idle conversations pause while the composer has
 focus or the agent works. Click one hero five times quickly to launch their special.
 Let the charge clear before trying again. The party still attacks during a run.
 

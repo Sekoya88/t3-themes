@@ -7,9 +7,15 @@ Each file includes its artwork. The previews use sample conversations.
 
 [Download Austin](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/austin-quick-draw/theme.json) · [View the JSON](themes/austin-quick-draw/theme.json)
 
-Click either cowboy to start a duel above the composer. Eight riders cycle through
-28 shuffled matchups against the Austin skyline. The timing of the draw decides
-who wins. While the agent works, the riders also duel automatically.
+Click either cowboy to start a duel. The winner stays and the loser remains
+down until a new challenger rides in. Four riders per side make 16 matchups.
+While the agent works, a new duel starts every six seconds.
+
+A small gold star and count beside the champion’s name show consecutive wins,
+up to 32, then 33+. A challenger who wins starts a new streak at one.
+Special banners appear at 3, 5 and 10 wins. A CSS sequence advances once per
+duel, with a session seed where the browser supports CSS random(). Older
+browsers use a fixed seed. The six-second timer only schedules fights.
 Reduced motion keeps the riders still and disables duels.
 
 | Sunset · Dark | Daylight · Light |

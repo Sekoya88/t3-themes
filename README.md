@@ -6,7 +6,7 @@ Both themes include all artwork, support light and dark modes, and respect reduc
 
 ## Citadelle · La Spéciale
 
-**[Download Citadelle](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/citadelle-la-speciale/theme.json)** · [View JSON](themes/citadelle-la-speciale/theme.json) · [See the heroes in action](themes/citadelle-la-speciale/phrases.png)
+**[Download Citadelle](https://raw.githubusercontent.com/Sekoya88/t3-themes/8475a105b3516dea25b539b9c64d4909c66b99e9/themes/citadelle-la-speciale/theme.json)** · [View JSON](themes/citadelle-la-speciale/theme.json) · [See the heroes in action](themes/citadelle-la-speciale/phrases.png)
 
 Click a hero to start a conversation or click five times quickly for a special attack.
 Try **Marwan → Pierre**, then reverse the order for a different scene.

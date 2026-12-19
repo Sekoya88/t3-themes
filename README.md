@@ -13,6 +13,9 @@ While the agent works, a new duel starts every six seconds.
 
 A small gold star and count beside the champion’s name show consecutive wins,
 up to 32, then 33+. A challenger who wins starts a new streak at one.
+Special banners appear at 3, 5 and 10 wins. A CSS sequence advances once per
+duel, with a session seed where the browser supports CSS random(). Older
+browsers use a fixed seed. The six-second timer only schedules fights.
 Reduced motion keeps the riders still and disables duels.
 
 | Sunset · Dark | Daylight · Light |

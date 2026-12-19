@@ -9,7 +9,8 @@ Each file includes its artwork. The previews use sample conversations.
 
 Click either cowboy to start a duel above the composer. Eight riders cycle through
 28 shuffled matchups against the Austin skyline. The timing of the draw decides
-who wins. While the agent works, the riders also duel automatically.
+who wins. The loser stays down until the next draw. While the agent works,
+new duels start every six seconds.
 Reduced motion keeps the riders still and disables duels.
 
 | Sunset · Dark | Daylight · Light |

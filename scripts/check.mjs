@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 
 const read = (file) => readFileSync(file, "utf8");
+// Keep validating older downloads without listing them in the gallery.
+const legacyThemes = new Set(["ai-dungeon-citadelle-v5", "citadelle-astra", "leo-dungeon-claude"]);
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const titlePattern =
   /^(feat|fix|hotfix|docs|style|refactor|perf|test|build|ci|chore|revert|dx)\([a-z0-9.,/_-]+\)!?: \S.* [A-Z]+-\d+$/i;
@@ -37,7 +39,8 @@ function checkTheme(id, gallery) {
     "Remove machine-specific data before sharing");
   assert(!/@import|image-set\s*\(|url\(\s*["']?(?!data:|#)[a-z]+:/i.test(theme.css ?? ""),
     "Use embedded artwork");
-  assert(gallery.includes(`(${file})`), "Missing gallery entry");
+  const listed = !legacyThemes.has(id);
+  if (listed) assert(gallery.includes(`(${file})`), "Missing gallery entry");
   checkPalette(theme.colors);
   const modes = [theme.appearance, ...Object.keys(theme.variants ?? {})];
   assert.equal(new Set(modes).size, modes.length, "Duplicate appearance");
@@ -45,7 +48,7 @@ function checkTheme(id, gallery) {
     assert(["light", "dark"].includes(mode), "Unknown appearance");
     if (mode !== theme.appearance) checkPalette(theme.variants[mode]);
     const preview = `${directory}/${mode}.png`;
-    assert(gallery.includes(`(${preview})`), "Missing preview in README");
+    if (listed) assert(gallery.includes(`(${preview})`), "Missing preview in README");
     assert.equal(readFileSync(preview).subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
   }
   console.log(`✓ ${id} (${modes.join(", ")})`);

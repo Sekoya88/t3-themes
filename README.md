@@ -3,6 +3,21 @@
 Download a theme JSON, then import it in the appearance settings of T3 Code for desktop or web.
 Each file includes its artwork. The previews use sample conversations.
 
+## Austin · Quick Draw
+
+[Download Austin](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/austin-quick-draw/theme.json) · [View the JSON](themes/austin-quick-draw/theme.json)
+
+Click either cowboy to start a duel above the composer. Eight riders cycle through
+28 shuffled matchups against the Austin skyline. The timing of the draw decides
+who wins. While the agent works, the riders also duel automatically.
+Reduced motion keeps the riders still and disables duels.
+
+| Sunset · Dark | Daylight · Light |
+| --- | --- |
+| ![Austin at sunset](themes/austin-quick-draw/dark.png) | ![Austin in daylight](themes/austin-quick-draw/light.png) |
+
+![The eight riders](themes/austin-quick-draw/roster.png)
+
 ## Citadelle · La Spéciale
 
 [Download the theme](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/citadelle-la-speciale/theme.json) · [View the JSON](themes/citadelle-la-speciale/theme.json)

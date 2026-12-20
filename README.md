@@ -44,7 +44,9 @@ click the two heroes in the order shown, less than two seconds apart.
 | Gauthier | Matthieu → Matteo · One last hit point | Pierre → Matthieu · The sheep approves |
 | Eugenia | Léo → Pierre · Live demo | Marwan → Nicolas · Switch roles |
 
-Each scene lasts eight seconds. Focus the editor to pause idle encounters.
+Each scene lasts eight seconds. For the original Strava joke, click Nicolas and
+Marwan in either order, then click the center before the two-second combo ends.
+Focus the editor to pause idle encounters.
 Reduced motion turns off the encounters and their click targets.
 
 <details>

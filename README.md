@@ -35,6 +35,27 @@ enabled. At rest the heroes trade pets and race in pairs. During a run the boss 
 48 seconds and again after two minutes.
 Seven secret trios and the full party have a coordinated attack.
 
+Three guests occasionally take the center while the party rests. To call one now,
+click the two heroes in the order shown, less than two seconds apart.
+
+| Guest | First encounter | Second encounter |
+| --- | --- | --- |
+| Bapt | Nicolas → Marwan · Hot potato | Aubin → Matteo · Double trouble |
+| Gauthier | Matthieu → Matteo · One last hit point | Pierre → Matthieu · The sheep approves |
+| Eugenia | Léo → Pierre · Live demo | Marwan → Nicolas · Switch roles |
+
+Each scene lasts eight seconds. Focus the editor to pause idle encounters.
+Reduced motion turns off the encounters and their click targets.
+
+<details>
+<summary>Composer previews · original party, then Bapt, Gauthier and Eugenia</summary>
+
+| Dark | Iris · Light |
+| --- | --- |
+| ![Guest encounters at night](themes/citadelle-la-speciale/guests-dark.png) | ![Guest encounters in Iris](themes/citadelle-la-speciale/guests-light.png) |
+
+</details>
+
 **Optional Paris weather on macOS** · The JSON works offline. For automatic updates,
 publish the theme in T3 Code as `citadelle-la-speciale` in `~/.t3/userdata/themes`.
 From this checkout with Node.js 22 or newer, run `node scripts/iris-weather.mjs install`.

@@ -35,8 +35,13 @@ enabled. At rest the heroes trade pets and race in pairs. During a run the boss 
 48 seconds and again after two minutes.
 Seven secret trios and the full party have a coordinated attack.
 
-Three guests occasionally take the center while the party rests. To call one now,
-click the two heroes in the order shown, less than two seconds apart.
+Bapt, Gauthier and Eugenia each visit once per 7½ minutes of uninterrupted idle
+time. The first visit starts about 52 seconds or two minutes in. The order and
+timing change from one cycle to the next. Browsers with CSS `random()` also
+shuffle the starting schedule when the composer opens.
+
+To call a guest right away, click the two heroes in the order shown, less than
+two seconds apart.
 
 | Guest | First encounter | Second encounter |
 | --- | --- | --- |

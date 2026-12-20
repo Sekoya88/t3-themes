@@ -35,10 +35,10 @@ enabled. At rest the heroes trade pets and race in pairs. During a run the boss 
 48 seconds and again after two minutes.
 Seven secret trios and the full party have a coordinated attack.
 
-Bapt, Gauthier and Eugenia each visit once per 7½ minutes of uninterrupted idle
-time. The first visit starts about 52 seconds or two minutes in. The order and
-timing change from one cycle to the next. Browsers with CSS `random()` also
-shuffle the starting schedule when the composer opens.
+Bapt, Gauthier and Eugenia each get one visit per 4 minutes and 10 seconds.
+The first guest arrives after 10 or 28 seconds, even while you type or the
+agent responds. The order and timing vary each cycle. Browsers with CSS
+`random()` also shuffle the starting schedule when the composer opens.
 
 To call a guest right away, click the two heroes in the order shown, less than
 two seconds apart.
@@ -51,7 +51,8 @@ two seconds apart.
 
 Each scene lasts eight seconds. For the original Strava joke, click Nicolas and
 Marwan in either order, then click the center before the two-second combo ends.
-Focus the editor to pause idle encounters.
+Focusing the editor or running the agent quiets the other automatic dialogue.
+Clicks take priority over a visit and keep the schedule running.
 Reduced motion turns off the encounters and their click targets.
 
 <details>

@@ -18,6 +18,22 @@ Reduced motion keeps the riders still and disables duels.
 
 ![The eight riders](themes/austin-quick-draw/roster.png)
 
+## Citadelle · La Veillée
+
+[Download La Veillée](themes/citadelle-la-veillee/theme.json?raw=1) · [View the JSON](themes/citadelle-la-veillee/theme.json)
+
+The eight heroes of [La Spéciale](#citadelle--la-spéciale) are on Christmas Eve duty.
+The present between Matteo and Pierre has grown legs. Click Nicolas, then Marwan
+within two seconds to see who gets it. Try Léo, then Pierre for Eugenia’s Secret Santa.
+Five quick clicks on one hero trigger their special.
+
+Import both editions to switch between them in Appearance. La Veillée has its own
+snowfall and works offline. Reduced motion keeps the scene still.
+
+| Christmas Eve · Dark | Christmas morning · Light |
+| --- | --- |
+| ![La Veillée under the northern lights](themes/citadelle-la-veillee/dark.png) | ![La Veillée in the snowy village](themes/citadelle-la-veillee/light.png) |
+
 ## Citadelle · La Spéciale
 
 [Download the theme](https://raw.githubusercontent.com/Sekoya88/t3-themes/main/themes/citadelle-la-speciale/theme.json) · [View the JSON](themes/citadelle-la-speciale/theme.json)

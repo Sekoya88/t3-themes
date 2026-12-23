@@ -35,6 +35,35 @@ enabled. At rest the heroes trade pets and race in pairs. During a run the boss 
 48 seconds and again after two minutes.
 Seven secret trios and the full party have a coordinated attack.
 
+Bapt, Gauthier and Eugenia each get one visit per 4 minutes and 10 seconds.
+The first guest arrives after 10 or 28 seconds, even while you type or the
+agent responds. The order and timing vary each cycle. Browsers with CSS
+`random()` also shuffle the starting schedule when the composer opens.
+
+To call a guest right away, click the two heroes in the order shown, less than
+two seconds apart.
+
+| Guest | First encounter | Second encounter |
+| --- | --- | --- |
+| Bapt | Nicolas → Marwan · Hot potato | Aubin → Matteo · Double trouble |
+| Gauthier | Matthieu → Matteo · One last hit point | Pierre → Matthieu · The sheep approves |
+| Eugenia | Léo → Pierre · Live demo | Marwan → Nicolas · Switch roles |
+
+Each scene lasts eight seconds. For the original Strava joke, click Nicolas and
+Marwan in either order, then click the center before the two-second combo ends.
+Focusing the editor or running the agent quiets the other automatic dialogue.
+Clicks take priority over a visit and keep the schedule running.
+Reduced motion turns off the encounters and their click targets.
+
+<details>
+<summary>Composer previews · original party, then Bapt, Gauthier and Eugenia</summary>
+
+| Dark | Iris · Light |
+| --- | --- |
+| ![Guest encounters at night](themes/citadelle-la-speciale/guests-dark.png) | ![Guest encounters in Iris](themes/citadelle-la-speciale/guests-light.png) |
+
+</details>
+
 **Optional Paris weather on macOS** · The JSON works offline. For automatic updates,
 publish the theme in T3 Code as `citadelle-la-speciale` in `~/.t3/userdata/themes`.
 From this checkout with Node.js 22 or newer, run `node scripts/iris-weather.mjs install`.
